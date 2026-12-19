@@ -1,0 +1,17 @@
+# このサーバーだけの設定（ログイン情報）
+inc/config.local.php
+
+# 動いているあいだに作られるもの
+data/backup/
+data/*.lock
+data/.*.lock
+data/login_fail.json
+
+# 管理画面から上げた画像（見本の画像だけは入れる）
+uploads/*
+!uploads/.htaccess
+!uploads/schedule/
+uploads/schedule/*
+!uploads/schedule/sample/
+
+.DS_Store

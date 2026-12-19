@@ -1,0 +1,26 @@
+# サテライト中洲（PHP版）サーバー設定
+DirectoryIndex index.php index.html
+Options -Indexes
+
+# 見つからないページ（旧サイトのURLもここで新しいページへ転送）
+ErrorDocument 404 /404.php
+
+# 旧サイトの固定ページ
+RedirectMatch 301 ^/access/?$ /access.php
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 画像などは長めにキャッシュ
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
