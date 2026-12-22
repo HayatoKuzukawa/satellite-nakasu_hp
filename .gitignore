@@ -12,6 +12,7 @@ uploads/*
 !uploads/.htaccess
 !uploads/schedule/
 uploads/schedule/*
-!uploads/schedule/sample/
+!uploads/schedule/*.jpg
+!uploads/schedule/*.png
 
 .DS_Store

@@ -23,14 +23,17 @@ $banners = [
         <img class="site-footer__logo" src="<?= h(legacy('2024/02/Logo.svg')) ?>" alt="サテライト中洲" width="260" height="38" loading="lazy">
         <address>
           〒810-0801 福岡市博多区中洲3-7-24 ゲイツビル3F<br>
-          <a href="tel:0922715111"><?= ico('phone') ?>092-271-5111</a>（受付 9:30〜17:00）
+          <a href="tel:0922715111"><?= ico('phone') ?>092-271-5111</a>
         </address>
         <ul class="site-footer__links">
+          <li><a href="<?= h(url('')) ?>">ホーム</a></li>
           <li><a href="<?= h(url('satellite.php')) ?>">サテライト中洲</a></li>
+          <li><a href="https://www.baoo.jp/hakata" target="_blank" rel="noopener">BAOO博多</a></li>
+          <li><a href="https://mpj-portal.jp/official/nakasu/" target="_blank" rel="noopener">m HOLD'EM 中洲</a></li>
           <li><a href="<?= h(url('news/')) ?>">お知らせ</a></li>
           <li><a href="<?= h(url('access.php')) ?>">アクセス</a></li>
         </ul>
-        <a class="site-footer__sns" href="<?= h(INSTAGRAM_URL) ?>" target="_blank" rel="noopener"><?= ico('instagram') ?>Instagram<span class="sr">（新しいタブで開きます）</span></a>
+        <?= sns_links('sns sns--footer') ?>
       </div>
       <ul class="site-footer__banners">
         <?php foreach ($banners as [$href, $img, $alt]): ?>

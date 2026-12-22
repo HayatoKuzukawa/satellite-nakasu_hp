@@ -79,11 +79,8 @@ h1, h2, h3 { line-height: 1.4; }
 .gnav a[aria-current="page"] { background: var(--yellow-active); border-radius: 10px; }
 
 @media (min-width: 960px) {
-  /* ロゴの段：上下にしっかり余白を取り、メニューとの間に細い線を引く */
+  /* ロゴの段：上下にしっかり余白を取る */
   .site-header__inner { padding: 20px 20px 16px; align-items: flex-end; gap: 20px; position: relative; }
-  .site-header__inner::after {
-    content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 1px; background: rgba(0,0,0,.14);
-  }
   .site-logo img { width: 250px; }
   .site-header__sub { display: block; font-size: 14px; padding-bottom: 3px; }
   .menu-btn { display: none; }
@@ -149,13 +146,13 @@ h1, h2, h3 { line-height: 1.4; }
 .page-head--small .sec-title__en { font-size: 28px; }
 
 /* ---------- スライド ----------
-   今のサイトと同じ計算：画面幅の1.2倍の枠に3枚、間隔は51px。
-   （1枚の幅＝画面幅×0.4−34px。1280px幅で478px、1920px幅で734px）
+   今のサイトより一回り大きく：1枚の幅＝画面幅×0.46−34px、間隔は51px。
+   （1280px幅で555px、1920px幅で849px）
    左右の画像は画面の端で切れて、画面いっぱいに並ぶ。 */
 .hero { background: #fff; padding: 24px 0 8px; overflow: hidden; }
 .slider {
   position: relative; width: 100%;
-  --sw: calc(40vw - 34px);   /* 1枚の幅 */
+  --sw: calc(46vw - 34px);   /* 1枚の幅 */
   --gap: 51px;               /* 画像の間隔 */
 }
 .slider__track {
@@ -180,7 +177,7 @@ h1, h2, h3 { line-height: 1.4; }
 .slider__dots button[aria-selected="true"]::before { background: var(--orange); width: 24px; border-radius: 5px; }
 /* スマホは1枚を大きめに見せ、左右に前後の画像を少しのぞかせる */
 @media (max-width: 767px) {
-  .slider { --sw: 78vw; --gap: 12px; }
+  .slider { --sw: 84vw; --gap: 10px; }
   .slider__btn { width: 36px; height: 36px; }
   .slider__btn--prev { left: calc(50% - var(--sw) / 2 - 14px); }
   .slider__btn--next { right: calc(50% - var(--sw) / 2 - 14px); }
@@ -337,7 +334,7 @@ h1, h2, h3 { line-height: 1.4; }
 }
 .info-bar__more:hover { background: #fff; color: #000; }
 @media (min-width: 960px) {
-  .info-bar__inner { grid-template-columns: repeat(3, auto) 1fr; align-items: center; column-gap: 28px; padding: 14px 28px; }
+  .info-bar__inner { grid-template-columns: repeat(2, auto) 1fr; align-items: center; column-gap: 28px; padding: 14px 28px; }
   .info-bar__item + .info-bar__item { border-top: 0; border-left: 1px solid rgba(255,255,255,.2); padding-left: 28px; }
   .info-bar__more { justify-self: end; margin: 0; }
 }
@@ -438,6 +435,25 @@ h1, h2, h3 { line-height: 1.4; }
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- SNS ---------- */
+.sns { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sns a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; }
+.sns .ico { width: 20px; height: 20px; }
+/* フッター：丸いボタン */
+.sns--footer { margin-top: 14px; }
+.sns--footer a { width: 44px; height: 44px; justify-content: center; border-radius: 50%; border: 2px solid #000; color: #000; transition: background .15s, color .15s; }
+.sns--footer a span:not(.sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sns--footer a:hover { background: #000; color: var(--yellow); }
+/* トップ：Instagram の下に横並び */
+.sns-more { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.sns-more p { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sns--pill a { padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--line); color: var(--text); background: #fff; transition: border-color .15s, color .15s; }
+.sns--pill a:hover { border-color: currentColor; }
+.sns--pill .sns__youtube:hover { color: #e62117; }
+.sns--pill .sns__facebook:hover { color: #1877f2; }
+.sns--pill .sns__x:hover { color: #000; }
+.sns--pill li:has(.sns__instagram) { display: none; }  /* Instagram は上の大きな入り口があるので省く */
+
 .site-footer__sns {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 16px; border-radius: 99px;
   border: 2px solid currentColor; font-weight: 700; font-size: 14px; text-decoration: none; color: inherit;
@@ -454,8 +470,15 @@ h1, h2, h3 { line-height: 1.4; }
 .month-tabs button:hover:not([aria-selected="true"]) { background: #fff; }
 .month-one { margin: 0 0 12px; font-weight: 700; color: var(--muted); font-size: 14px; }
 
+/* トップの2つのカード：下の「〜のページへ」の高さをそろえる */
+.schedule-grid .schedule-card { display: flex; flex-direction: column; }
+.schedule-grid .schedule-card > .month-panel { flex: none; }
+.schedule-grid .schedule-card__hint { margin-top: auto; padding-top: 8px; }
+.schedule-grid .schedule-card > .btn { align-self: center; }
+
 /* 前半・後半の切り替え（月のタブの下に、小さめの切り替え） */
 .half-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+.half-tabs--below { margin: 12px 0 0; }
 .half-tabs button {
   flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 8px; font: inherit; cursor: pointer;
   padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--text);
@@ -539,8 +562,31 @@ h1, h2, h3 { line-height: 1.4; }
 .page-head--venue .wrap { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; }
 .page-head__chara { width: 70px; }
 .venue-title { margin: 0; }
-.venue-title img { width: min(60vw, 360px); }
-.venue-sub { margin: 6px 0 0; font-weight: 700; font-size: 14px; }
+.venue-title { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.venue-title img { width: min(60vw, 332px); height: auto; }
+/* オートレース中洲のロゴ（今のサイトと同じ比率：サテライト中洲 331px に対して 383px） */
+.venue-title img.venue-title__sub { width: min(69vw, 383px); }
+
+/* 会員登録の見出し横の吹き出し「入会金無料」 */
+.member-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 28px; }
+.member-head .sec-title { margin: 0; }
+.bubble {
+  position: relative; margin: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #e94b3c; color: #fff; border-radius: 99px; padding: 10px 22px 11px; line-height: 1.15;
+  box-shadow: 0 6px 14px rgba(233,75,60,.28); transform: rotate(-4deg);
+}
+.bubble span { font-size: 13px; font-weight: 700; }
+.bubble b { font-size: 26px; font-weight: 900; letter-spacing: .06em; }
+/* 吹き出しのしっぽ（見出しの方へ向ける） */
+.bubble::before {
+  content: ""; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+  border-style: solid; border-width: 9px 16px 9px 0; border-color: transparent #e94b3c transparent transparent;
+}
+@media (max-width: 599px) {
+  .bubble { padding: 8px 18px 9px; }
+  .bubble b { font-size: 22px; }
+}
+.venue-sub { margin: 6px 0 0; font-weight: 700; font-size: 14px; word-break: keep-all; }  /* 空白のところでだけ折り返す */
 @media (min-width: 768px) { .page-head__chara { width: 110px; } .page-head--venue .wrap { gap: 40px; } }
 
 .page-toc { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: var(--hh, 64px); z-index: 40; }
@@ -601,9 +647,11 @@ h1, h2, h3 { line-height: 1.4; }
 .site-footer address { font-style: normal; margin: 12px 0; font-size: 14px; }
 .site-footer address a { font-weight: 700; font-size: 18px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .site-footer__links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; font-size: 14px; font-weight: 700; }
-.site-footer__banners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.site-footer__banners a { display: block; background: #fff; border-radius: 6px; overflow: hidden; }
-.site-footer__banners img { width: 100%; display: block; }
+/* バナーは今のサイトと同じ 183×47。2列で並べる */
+.site-footer__banners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 183px)); gap: 8px 7px; justify-content: start; }
+.site-footer__banners a { display: block; }
+.site-footer__banners img { width: 183px; max-width: 100%; height: auto; aspect-ratio: 183 / 47; display: block; }
+@media (min-width: 900px) { .site-footer__banners { justify-content: end; } }
 .site-footer__copy { text-align: center; font-size: 12px; margin: 24px 0 0; }
 
 .to-top {

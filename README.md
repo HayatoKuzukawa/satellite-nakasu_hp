@@ -103,4 +103,12 @@ php -r 'echo password_hash("新しいパスワード", PASSWORD_DEFAULT), PHP_EO
 - 月数は inc/config.php の SCHEDULE_TOP_MONTHS（2）と SCHEDULE_PAGE_MONTHS（3）で変えられます
 - 1か月に画像が2枚以上ある月（BAOO博多の前半・後半など）は、トップで切り替えて1枚ずつ見せます。画像ごとに「名前」と「何日から」を入れると、ボタンに「前半 12/1〜16」のように日付が出て、今日を含む方が最初に開きます（空のときは仮に「前半 1日から／後半 16日から」が入ります）
 - 同じ月を2つ登録しようとすると保存されません。月を削除すると、その月の画像ファイルも消えます
-- 2027年1月・2月分は見本の画像（uploads/schedule/sample）です。本物に差し替えてください
+- 2027年1〜3月分は、いただいた画像（uploads/schedule の S01〜S03・B01〜B03）を登録済みです。BAOO博多は 前半 1日から／後半 17日から
+
+## SNS
+- フッター（全ページ）とトップのお知らせの下に、Instagram・YouTube・Facebook・X へのリンク
+- リンク先は inc/config.php の SNS_LINKS。空にすると、その SNS は出なくなります
+
+## 管理画面の入り口
+- サイトのアドレスの後ろに `/admin/` を付けて開きます（試作では http://localhost:8091/admin/ 、本番では https://satellite-nakasu.jp/admin/ ）
+- サイトの中には入り口のリンクを置いていません（お客さんの目に触れないように）

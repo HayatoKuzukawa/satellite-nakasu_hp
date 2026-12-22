@@ -9,7 +9,9 @@
         "images": [
           {
             "image": "wp:2026/12/スクリーンショット-2026-09-18-191555.png",
-            "alt": "2026年12月 開催スケジュール（けいりん・オートレース）"
+            "alt": "2026年12月 開催スケジュール（けいりん・オートレース）",
+            "label": "",
+            "from": 1
           }
         ]
       },
@@ -18,8 +20,10 @@
         "month": "2027-01",
         "images": [
           {
-            "image": "uploads/schedule/sample/satellite-2027-01.png",
-            "alt": "2027年1月 開催スケジュール（見本の画像）"
+            "image": "uploads/schedule/S01.jpg",
+            "alt": "2027年1月 開催スケジュール（けいりん・オートレース）",
+            "label": "",
+            "from": 1
           }
         ]
       },
@@ -28,8 +32,22 @@
         "month": "2027-02",
         "images": [
           {
-            "image": "uploads/schedule/sample/satellite-2027-02.png",
-            "alt": "2027年2月 開催スケジュール（見本の画像）"
+            "image": "uploads/schedule/S02.jpg",
+            "alt": "2027年2月 開催スケジュール（けいりん・オートレース）",
+            "label": "",
+            "from": 1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "month": "2027-03",
+        "images": [
+          {
+            "image": "uploads/schedule/S03.jpg",
+            "alt": "2027年3月 開催スケジュール（けいりん・オートレース）",
+            "label": "",
+            "from": 1
           }
         ]
       }
@@ -62,8 +80,52 @@
         "month": "2027-01",
         "images": [
           {
-            "image": "uploads/schedule/sample/baoo-2027-01.png",
-            "alt": "2027年1月 開催スケジュール（見本の画像）"
+            "image": "uploads/schedule/B01-1.jpg",
+            "alt": "2027年1月 開催スケジュール 前半（地方競馬）",
+            "label": "前半",
+            "from": 1
+          },
+          {
+            "image": "uploads/schedule/B01-2.jpg",
+            "alt": "2027年1月 開催スケジュール 後半（地方競馬）",
+            "label": "後半",
+            "from": 17
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "month": "2027-02",
+        "images": [
+          {
+            "image": "uploads/schedule/B02-1.jpg",
+            "alt": "2027年2月 開催スケジュール 前半（地方競馬）",
+            "label": "前半",
+            "from": 1
+          },
+          {
+            "image": "uploads/schedule/B02-2.jpg",
+            "alt": "2027年2月 開催スケジュール 後半（地方競馬）",
+            "label": "後半",
+            "from": 17
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "month": "2027-03",
+        "images": [
+          {
+            "image": "uploads/schedule/B03-1.jpg",
+            "alt": "2027年3月 開催スケジュール 前半（地方競馬）",
+            "label": "前半",
+            "from": 1
+          },
+          {
+            "image": "uploads/schedule/B03-2.jpg",
+            "alt": "2027年3月 開催スケジュール 後半（地方競馬）",
+            "label": "後半",
+            "from": 17
           }
         ]
       }

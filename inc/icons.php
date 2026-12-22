@@ -43,6 +43,9 @@ function ico(string $name, string $class = ''): string
         'monitor'  => '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',
         'seat'     => '<path d="M6 4v9h11"/><path d="M6 13l-1 7M17 13l1 7"/><path d="M9 13V9h8"/>',
         'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
+        'youtube'  => '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
+        'facebook' => '<path d="M14.5 8H17V4.2h-2.8A4.2 4.2 0 0 0 10 8.4V11H7.3v3.8H10V21h3.8v-6.2h2.6l.6-3.8h-3.2V8.9c0-.5.3-.9.7-.9z"/>',
+        'x'        => '<path d="M4 4h4.6L20 20h-4.6z"/><path d="M19.6 4l-6.7 7.4M4.4 20l6.7-7.4"/>',
         'search'   => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     ];
     $p = $paths[$name] ?? '';

@@ -19,7 +19,8 @@ function type_badge(string $type): string
 }
 
 /** お知らせの一覧（行の並び） */
-function news_list(array $rows, bool $show_excerpt = false): string
+/** お知らせの一覧。$show_cat を false にすると施設の札を出さない（施設のページ用） */
+function news_list(array $rows, bool $show_excerpt = false, bool $show_cat = true): string
 {
     if (!$rows) return '<p class="news-empty">お知らせはまだありません。</p>';
     ob_start(); ?>
@@ -32,7 +33,7 @@ function news_list(array $rows, bool $show_excerpt = false): string
           <?php endif; ?>
           <span class="news-item__meta">
             <time datetime="<?= h($n['date']) ?>"><?= h(fmt_date($n['date'])) ?></time>
-            <?= cat_badge($n['cat']) ?><?= type_badge($n['type'] ?? '') ?>
+            <?= $show_cat ? cat_badge($n['cat']) : '' ?><?= type_badge($n['type'] ?? '') ?>
           </span>
           <span class="news-item__title"><?= h($n['title']) ?></span>
           <?php if ($show_excerpt && ($ex = news_excerpt($n))): ?>
@@ -89,6 +90,18 @@ function instagram_banner(): string
         . '<span class="insta-banner__go">フォローする' . ico('external') . '</span></a>';
 }
 
+/** SNS のボタン列（フッター・トップ用） */
+function sns_links(string $class = 'sns'): string
+{
+    $out = '<ul class="' . h($class) . '">';
+    foreach (SNS_LINKS as $key => [$name, $href]) {
+        if (!$href) continue;
+        $out .= '<li><a class="sns__' . h($key) . '" href="' . h($href) . '" target="_blank" rel="noopener">'
+            . ico($key) . '<span>' . h($name) . '</span><span class="sr">（新しいタブで開きます）</span></a></li>';
+    }
+    return $out . '</ul>';
+}
+
 /** 1か月分のスケジュール画像 */
 function schedule_imgs(array $m): string
 {
@@ -100,7 +113,7 @@ function schedule_imgs(array $m): string
     return $out . '</div>';
 }
 
-/** 1か月に画像が2枚以上あるとき：前半・後半などを切り替えて1枚ずつ見せる。今日に合う方を最初に開く */
+/** 1か月に画像が2枚以上あるとき：前半・後半などを切り替えて1枚ずつ見せる（切り替えは画像の下）。今日に合う方を最初に開く */
 function schedule_halves(string $id, array $m): string
 {
     $imgs = $m['images'];
@@ -115,7 +128,12 @@ function schedule_halves(string $id, array $m): string
         foreach ($imgs as $i => $img) if (($img['from'] ?? 1) <= (int)date('j', $now)) $open = $i;
     }
     ob_start(); ?>
-    <div class="half-tabs js-tabs" role="tablist" aria-label="<?= h(month_label($m['month'])) ?>の期間">
+    <?php foreach ($imgs as $i => $img): ?>
+    <div class="half-panel" role="tabpanel" id="<?= h($id) ?>-h<?= $i ?>" aria-labelledby="<?= h($id) ?>-h<?= $i ?>-tab"<?= $i === $open ? '' : ' hidden' ?>>
+      <?= schedule_imgs(['images' => [$img]]) ?>
+    </div>
+    <?php endforeach; ?>
+    <div class="half-tabs half-tabs--below js-tabs" role="tablist" aria-label="<?= h(month_label($m['month'])) ?>の期間">
       <?php foreach ($imgs as $i => $img):
         $from = (int)($img['from'] ?? 1);
         $to   = isset($imgs[$i + 1]) ? (int)($imgs[$i + 1]['from'] ?? 1) - 1 : $last; ?>
@@ -124,12 +142,7 @@ function schedule_halves(string $id, array $m): string
       </button>
       <?php endforeach; ?>
     </div>
-    <?php foreach ($imgs as $i => $img): ?>
-    <div class="half-panel" role="tabpanel" id="<?= h($id) ?>-h<?= $i ?>" aria-labelledby="<?= h($id) ?>-h<?= $i ?>-tab"<?= $i === $open ? '' : ' hidden' ?>>
-      <?= schedule_imgs(['images' => [$img]]) ?>
-    </div>
-    <?php endforeach;
-    return ob_get_clean();
+    <?php return ob_get_clean();
 }
 
 /** トップの開催スケジュール：施設ごとのカード。月はタブで切り替え（今月から SCHEDULE_TOP_MONTHS か月分） */

@@ -26,8 +26,6 @@ require __DIR__ . '/inc/header.php';
           サテライト中洲　<a href="tel:0922715111">092-271-5111</a><br>
           BAOO博多　<a href="tel:0922912800">092-291-2800</a>
         </dd>
-        <dt><?= ico('clock') ?>営業時間</dt>
-        <dd>10:00〜最終レースまで<br><small>お問い合わせ 9:30〜17:00</small></dd>
       </dl>
     </div>
   </div>

@@ -33,9 +33,8 @@ require __DIR__ . '/inc/header.php';
 <!-- 営業案内：来る人がいちばん知りたいことを、スライドのすぐ下に -->
 <section class="info-bar" aria-label="営業案内">
   <div class="wrap info-bar__inner">
-    <p class="info-bar__item"><?= ico('clock') ?><span><small>営業時間</small><b>10:00〜最終レースまで</b></span></p>
     <p class="info-bar__item"><?= ico('map') ?><span><small>アクセス</small><b>中洲川端駅 4番出口 直結</b></span></p>
-    <p class="info-bar__item"><?= ico('phone') ?><span><small>お問い合わせ（9:30〜17:00）</small><a href="tel:0922715111"><b>092-271-5111</b></a></span></p>
+    <p class="info-bar__item"><?= ico('phone') ?><span><small>お問い合わせ（サテライト中洲）</small><a href="tel:0922715111"><b>092-271-5111</b></a></span></p>
     <a class="info-bar__more" href="<?= h(url('access.php')) ?>">アクセスを見る<?= ico('arrow') ?></a>
   </div>
 </section>
@@ -61,6 +60,10 @@ require __DIR__ . '/inc/header.php';
     </div>
     <?php endforeach; ?>
     <?= instagram_banner() ?>
+    <div class="sns-more">
+      <p>そのほかの SNS</p>
+      <?= sns_links('sns sns--pill') ?>
+    </div>
   </div>
 </section>
 

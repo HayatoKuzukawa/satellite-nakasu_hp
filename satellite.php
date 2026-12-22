@@ -53,7 +53,10 @@ require __DIR__ . '/inc/header.php';
   <div class="wrap">
     <img class="page-head__chara" src="<?= h(legacy('2024/02/icon_banner.png')) ?>" alt="" aria-hidden="true">
     <div>
-      <h1 class="venue-title"><img src="<?= h(legacy('2024/02/img_text_banner.png')) ?>" alt="サテライト中洲" width="332" height="45"></h1>
+      <h1 class="venue-title">
+        <img src="<?= h(legacy('2024/02/img_text_banner.png')) ?>" alt="サテライト中洲" width="332" height="45">
+        <img class="venue-title__sub" src="<?= h(legacy('2024/02/img_text_banner2.png')) ?>" alt="オートレース中洲" width="383" height="43">
+      </h1>
       <p class="venue-sub">会員制 けいりん・オートレース 場外車券売場</p>
     </div>
     <img class="page-head__chara" src="<?= h(legacy('2024/02/icon_banner2.png')) ?>" alt="" aria-hidden="true">
@@ -69,7 +72,7 @@ require __DIR__ . '/inc/header.php';
 <section class="sec" id="news">
   <div class="wrap">
     <?= section_title('News', 'お知らせ') ?>
-    <?= news_list(array_slice($news, 0, TOP_NEWS_COUNT)) ?>
+    <?= news_list(array_slice($news, 0, TOP_NEWS_COUNT), false, false) ?>
     <p class="more"><a class="link-more" href="<?= h(url('news/?cat=keirin')) ?>">けいりん・オートレースのお知らせ一覧<?= ico('arrow') ?></a></p>
   </div>
 </section>
@@ -116,7 +119,10 @@ require __DIR__ . '/inc/header.php';
 
 <section class="sec sec--tint" id="member">
   <div class="wrap wrap--narrow">
-    <?= section_title('Member', '会員登録の手順') ?>
+    <div class="member-head">
+      <?= section_title('Member', '会員登録の手順') ?>
+      <p class="bubble" aria-label="入会金無料"><span>入会金</span><b>無料</b></p>
+    </div>
     <p class="lead">当施設のご利用には会員登録が必要です。受付にてお申し込みいただけます。</p>
     <ol class="steps">
       <li class="step">
@@ -181,8 +187,7 @@ require __DIR__ . '/inc/header.php';
     <dl class="guide">
       <dt>店舗名</dt><dd>サテライト中洲（会員制 けいりん・オートレース 場外車券売場）</dd>
       <dt>住所</dt><dd>福岡市博多区中洲3-7-24 ゲイツビル3F　<a href="<?= h(url('access.php')) ?>">アクセス</a></dd>
-      <dt>電話</dt><dd><a href="tel:0922715111">092-271-5111</a>（お問い合わせ 9:30〜17:00）</dd>
-      <dt>営業時間</dt><dd>10:00〜最終レースまで</dd>
+      <dt>電話</dt><dd><a href="tel:0922715111">092-271-5111</a></dd>
     </dl>
   </div>
 </section>

@@ -20,6 +20,13 @@ define('SITE_NAME', 'サテライト中洲');
 define('SITE_URL', 'https://satellite-nakasu.jp');
 define('GUIDANCE_VIDEO', '0-ogn_4g6yU');  // サテライト中洲のページのご案内動画（YouTube の動画ID）
 define('INSTAGRAM_URL', 'https://www.instagram.com/st_nakasu_official/');
+// SNS（フッターとトップに出す。空にするとその SNS は出ない）
+define('SNS_LINKS', [
+    'instagram' => ['Instagram', INSTAGRAM_URL],
+    'youtube'   => ['YouTube', 'https://www.youtube.com/watch?v=0-ogn_4g6yU'],
+    'facebook'  => ['Facebook', 'https://www.facebook.com/satellitenakasu'],
+    'x'         => ['X', 'https://x.com/satellitenakasu'],
+]);
 
 define('NEWS_PER_PAGE', 10);     // お知らせ一覧の1ページの件数
 define('TOP_NEWS_COUNT', 6);     // トップに出すお知らせの件数（カード3列×2段）
