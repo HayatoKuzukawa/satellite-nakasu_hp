@@ -229,3 +229,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--navy); outline: 
 .a-drop--small .ico { width: 22px; height: 22px; }
 .a-drop--small small { display: block; }
 .a-add-month { border-style: dashed; }
+.a-image__half { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.a-image__half label { display: flex; align-items: center; gap: 4px; }
+.a-image__half span { color: var(--muted); font-weight: 700; }
+.a-image__half input { font: inherit; font-size: 14px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.a-image__half input[type=text] { width: 6.5em; }
+.a-image__half input[type=number] { width: 4.2em; }
+/* 画像が1枚の月は、名前と開始日は使わないので薄く */
+.a-images .a-image:only-child .a-image__half { opacity: .45; }

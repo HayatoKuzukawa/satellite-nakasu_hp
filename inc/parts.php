@@ -100,6 +100,38 @@ function schedule_imgs(array $m): string
     return $out . '</div>';
 }
 
+/** 1か月に画像が2枚以上あるとき：前半・後半などを切り替えて1枚ずつ見せる。今日に合う方を最初に開く */
+function schedule_halves(string $id, array $m): string
+{
+    $imgs = $m['images'];
+    if (count($imgs) < 2) return schedule_imgs($m);
+    usort($imgs, fn($a, $b) => ($a['from'] ?? 1) <=> ($b['from'] ?? 1));
+    $mon  = (int)substr($m['month'], 5, 2);
+    $last = (int)date('t', strtotime($m['month'] . '-01'));
+    $now  = strtotime(today());
+    // 今月なら今日の日付を含む画像、先の月なら1枚目
+    $open = 0;
+    if (date('Y-m', $now) === $m['month']) {
+        foreach ($imgs as $i => $img) if (($img['from'] ?? 1) <= (int)date('j', $now)) $open = $i;
+    }
+    ob_start(); ?>
+    <div class="half-tabs js-tabs" role="tablist" aria-label="<?= h(month_label($m['month'])) ?>の期間">
+      <?php foreach ($imgs as $i => $img):
+        $from = (int)($img['from'] ?? 1);
+        $to   = isset($imgs[$i + 1]) ? (int)($imgs[$i + 1]['from'] ?? 1) - 1 : $last; ?>
+      <button type="button" role="tab" id="<?= h($id) ?>-h<?= $i ?>-tab" aria-controls="<?= h($id) ?>-h<?= $i ?>" aria-selected="<?= $i === $open ? 'true' : 'false' ?>">
+        <b><?= h(($img['label'] ?? '') !== '' ? $img['label'] : ($i + 1) . '枚目') ?></b><small><?= $mon ?>/<?= $from ?>〜<?= $to ?></small>
+      </button>
+      <?php endforeach; ?>
+    </div>
+    <?php foreach ($imgs as $i => $img): ?>
+    <div class="half-panel" role="tabpanel" id="<?= h($id) ?>-h<?= $i ?>" aria-labelledby="<?= h($id) ?>-h<?= $i ?>-tab"<?= $i === $open ? '' : ' hidden' ?>>
+      <?= schedule_imgs(['images' => [$img]]) ?>
+    </div>
+    <?php endforeach;
+    return ob_get_clean();
+}
+
 /** トップの開催スケジュール：施設ごとのカード。月はタブで切り替え（今月から SCHEDULE_TOP_MONTHS か月分） */
 function schedule_block(string $key, bool $with_link = true): string
 {
@@ -121,7 +153,7 @@ function schedule_block(string $key, bool $with_link = true): string
       <?php foreach ($months as $i => $m): ?>
       <div class="month-panel" role="<?= count($months) > 1 ? 'tabpanel' : 'group' ?>" id="sch-<?= h($key) ?>-<?= $i ?>"<?= count($months) > 1 ? ' aria-labelledby="sch-' . h($key) . '-tab-' . $i . '"' : ' aria-label="' . h(month_label($m['month'])) . '"' ?><?= $i ? ' hidden' : '' ?>>
         <?php if (count($months) === 1): ?><p class="month-one"><?= h(month_label($m['month'])) ?></p><?php endif; ?>
-        <?= schedule_imgs($m) ?>
+        <?= schedule_halves('sch-' . $key . '-' . $i, $m) ?>
       </div>
       <?php endforeach; ?>
       <p class="schedule-card__hint"><?= ico('search') ?>画像を押すと大きく表示します</p>

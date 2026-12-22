@@ -40,7 +40,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $imgs = [];
             foreach ((array)($p['keep'] ?? []) as $i => $path) {
                 if (!isset($have[$path])) continue;
-                $imgs[] = ['image' => $path, 'alt' => trim((string)($p['alt'][$i] ?? ''))];
+                $imgs[] = [
+                    'image' => $path,
+                    'alt'   => trim((string)($p['alt'][$i] ?? '')),
+                    'label' => mb_substr(trim((string)($p['label'][$i] ?? '')), 0, 20),
+                    'from'  => max(1, min(31, (int)($p['from'][$i] ?? 1))),
+                ];
                 unset($have[$path]);
             }
             foreach ($have as $path => $_) $unused[] = $path;
@@ -51,10 +56,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 try {
                     $path = save_upload($f, 'schedule');
                     $added[] = $path;
-                    $imgs[] = ['image' => $path, 'alt' => $label . ' 開催スケジュール（' . $title . '）'];
+                    $imgs[] = ['image' => $path, 'alt' => $label . ' 開催スケジュール（' . $title . '）', 'label' => '', 'from' => 1];
                 } catch (RuntimeException $e) {
                     $errors[] = $title . ' ' . $label . '：' . $e->getMessage();
                 }
+            }
+            // 2枚以上あるときは「前半・後半」の切り替えになる。名前と開始日が空なら仮に入れておく
+            if (count($imgs) >= 2) {
+                // まず開始日の順に並べる（同じ日のときは画面の並び順のまま）
+                usort($imgs, fn($a, $b) => $a['from'] <=> $b['from']);
+                $names = count($imgs) === 2 ? ['前半', '後半'] : [];
+                foreach ($imgs as $i => &$im) {
+                    if ($im['label'] === '') $im['label'] = $names[$i] ?? ($i + 1) . '枚目';
+                    if ($i > 0 && $im['from'] <= $imgs[$i - 1]['from']) $im['from'] = min(31, $imgs[$i - 1]['from'] + 15);
+                }
+                unset($im);
             }
             $months[] = ['id' => $prev ? (int)$mkey : $nextId++, 'month' => $ym, 'images' => $imgs];
         }
@@ -101,6 +117,10 @@ function month_box(string $key, string $mkey, ?array $m): void
         <img src="<?= h(img_url($img['image'])) ?>" alt="">
         <input type="hidden" name="<?= $name ?>[keep][]" value="<?= h($img['image']) ?>">
         <input class="a-image__alt" type="text" name="<?= $name ?>[alt][]" value="<?= h($img['alt'] ?? '') ?>" placeholder="画像の説明" aria-label="画像の説明">
+        <div class="a-image__half">
+          <label><span>名前</span><input type="text" name="<?= $name ?>[label][]" value="<?= h($img['label'] ?? '') ?>" placeholder="例）前半" maxlength="20"></label>
+          <label><span>何日から</span><input type="number" name="<?= $name ?>[from][]" value="<?= (int)($img['from'] ?? 1) ?>" min="1" max="31">日</label>
+        </div>
         <div class="a-image__ops">
           <button type="button" class="a-icon-btn js-move" data-dir="-1" title="前へ"><?= ico('left') ?></button>
           <button type="button" class="a-icon-btn js-move" data-dir="1" title="後ろへ"><?= ico('right') ?></button>
@@ -119,7 +139,8 @@ function month_box(string $key, string $mkey, ?array $m): void
 <?php }
 ?>
 
-<p class="a-intro">月ごとにスケジュール画像を登録します。先の月を前もって登録しておけば、その月になると自動で表示され、終わった月は自動で出なくなります。</p>
+<p class="a-intro">月ごとにスケジュール画像を登録します。先の月を前もって登録しておけば、その月になると自動で表示され、終わった月は自動で出なくなります。<br>
+1か月に画像が2枚以上あるとき（前半・後半など）は、トップで切り替えて見せます。画像ごとに「名前」と「何日から」を入れてください。今日の日付に合う方が最初に開きます。</p>
 
 <form id="schedule-form" class="a-sch js-dirty" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
