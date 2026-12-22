@@ -128,3 +128,12 @@ router.php                                            手元で確認すると�
   - 出張先など国外から使うときは `inc/config.local.php` に `define('ADMIN_ALLOW_IPS', ['その場所の IP']);` を書く。制限そのものを止めるなら `define('ADMIN_JAPAN_ONLY', false);`
   - サーバー会社の管理パネルに「国外 IP アクセス制限」があれば、`/admin/` に対してそちらも併せて使うとより確実です
 - ID の一覧（`data/users.json`）・ログイン記録・日本の IP の一覧は GitHub に上げません
+
+## 確認用ページ（GitHub Pages）
+- お客さんに見てもらうための、**見た目だけ**のページです：https://hayatokuzukawa.github.io/satellite-nakasu_hp/
+- PHP が動かないため、**管理画面は使えません**。管理画面で変えた内容も、作り直すまでは反映されません
+- 検索に出ないようにしてあり、画面の隅に「確認用の試作です」と出ます
+- 作り直し方（手元のサーバーを動かした状態で）：
+  1. `python3 tools/export_static.py --out ../pages書き出し --prefix /satellite-nakasu_hp/`
+  2. 書き出したフォルダの中身を、GitHub の `gh-pages` ブランチに上げる
+- 開催スケジュールの「今月から」は、書き出した日の時点で決まります（月が変わったら作り直してください）
