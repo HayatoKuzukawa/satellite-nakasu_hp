@@ -237,3 +237,20 @@ input:focus, select:focus, textarea:focus { border-color: var(--navy); outline: 
 .a-image__half input[type=number] { width: 4.2em; }
 /* 画像が1枚の月は、名前と開始日は使わないので薄く */
 .a-images .a-image:only-child .a-image__half { opacity: .45; }
+
+/* ---------- ID の管理・パスワード・ログイン記録 ---------- */
+.a-st--err { background: var(--dirty); }
+.a-narrow { max-width: 640px; }
+form.a-narrow + form.a-narrow { margin-top: -8px; }
+.a-fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.a-fieldset legend { font-weight: 700; font-size: 14px; padding: 0; margin-bottom: 4px; }
+.a-pw-input { margin: 4px 0 8px 36px; max-width: 360px; }
+.a-pw-rules { list-style: none; margin: -8px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.a-pw-input .a-pw-rules { margin: 8px 0 0; }
+.a-pw-rules li { display: inline-flex; align-items: center; gap: 3px; }
+.a-pw-rules .ico { width: 14px; height: 14px; opacity: .25; }
+.a-pw-rules li.is-ok { color: var(--st-done); font-weight: 700; }
+.a-pw-rules li.is-ok .ico { opacity: 1; }
+.a-shown { align-items: flex-start; }
+.a-shown__pw { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; flex-wrap: wrap; }
+.a-shown__pw code { font-size: 20px; letter-spacing: .06em; padding: 4px 12px; background: #fff; border: 1px solid var(--line); user-select: all; }

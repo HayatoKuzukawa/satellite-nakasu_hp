@@ -1,29 +1,22 @@
 <?php
 require dirname(__DIR__) . '/inc/functions.php';
+require_allowed_place();   // 国外からは開けない
 start_session();
 
-if (!empty($_SESSION['user'])) redirect(url('admin/'));
+if (current_user()) redirect(url('admin/'));
 
-$ip    = $_SERVER['REMOTE_ADDR'] ?? '';
 $error = '';
-$lock  = login_locked($ip);
+$lock  = login_locked(client_ip());
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$lock) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
     $id = trim((string)($_POST['id'] ?? ''));
     $pw = (string)($_POST['password'] ?? '');
-    $hash = ADMIN_USERS[$id] ?? null;
-    if ($hash && password_verify($pw, $hash)) {
-        login_clear($ip);
-        session_regenerate_id(true);
-        $_SESSION['user'] = $id;
-        $_SESSION['last'] = time();
-        redirect(url('admin/'));
-    }
-    usleep(500000);
-    login_fail($ip);
-    $lock  = login_locked($ip);
-    $error = 'IDかパスワードが違います。';
+    $r  = try_login($id, $pw);
+    write_log($r, $id);
+    if ($r === 'ok') redirect(url('admin/'));
+    $lock  = $r === 'locked' ? login_locked(client_ip(), $id) : 0;
+    $error = $r === 'disabled' ? 'この ID は使えなくなっています。管理者にお問い合わせください。' : 'IDかパスワードが違います。';
 }
 ?><!DOCTYPE html>
 <html lang="ja">
@@ -32,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$lock) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>ログイン｜管理画面｜<?= h(SITE_NAME) ?></title>
-<link rel="stylesheet" href="<?= h(url('assets/css/admin.css')) ?>?v=1">
+<link rel="stylesheet" href="<?= h(url('assets/css/admin.css')) ?>?v=<?= filemtime(ROOT_DIR . '/assets/css/admin.css') ?>">
 </head>
 <body class="a-login">
 <form class="a-login__box" method="post">

@@ -7,6 +7,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/icons.php';
 require_once __DIR__ . '/parts.php';
+require_once __DIR__ . '/auth.php';
 
 date_default_timezone_set('Asia/Tokyo');
 mb_internal_encoding('UTF-8');
@@ -121,7 +122,7 @@ function update_data(string $name, callable $fn, array $default = [])
 function write_data(string $name, array $data): void
 {
     $file = data_file($name);
-    if (is_file($file) && $name !== 'login_fail') backup_data($name);   // ログイン失敗の記録は控え不要
+    if (is_file($file) && !in_array($name, ['login_fail', 'users'], true)) backup_data($name);   // ログイン失敗の記録は控え不要。ID の控えはパスワードのハッシュを増やさないよう残さない
     $tmp = $file . '.' . bin2hex(random_bytes(4)) . '.tmp';
     $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     if ($json === false || file_put_contents($tmp, $json) === false) {
@@ -327,24 +328,6 @@ function start_session(): void
     session_start();
 }
 
-function require_login(): string
-{
-    start_session();
-    if (empty($_SESSION['user'])) {
-        header('Location: ' . url('admin/login.php'));
-        exit;
-    }
-    // 一定時間操作がなければログアウト
-    if (time() - ($_SESSION['last'] ?? 0) > SESSION_IDLE_MIN * 60) {
-        $_SESSION = [];
-        session_destroy();
-        header('Location: ' . url('admin/login.php?timeout=1'));
-        exit;
-    }
-    $_SESSION['last'] = time();
-    return $_SESSION['user'];
-}
-
 function csrf_token(): string
 {
     start_session();
@@ -364,33 +347,6 @@ function check_csrf(): void
         http_response_code(400);
         exit('画面の有効期限が切れました。前の画面に戻って、もう一度お試しください。');
     }
-}
-
-/** ログイン失敗の回数を数えて、続けて失敗したら一時的に止める */
-function login_locked(string $ip): int
-{
-    $f = load_data('login_fail');
-    $r = $f[$ip] ?? null;
-    if ($r && $r['count'] >= LOGIN_MAX_FAIL && time() - $r['time'] < LOGIN_LOCK_MIN * 60) {
-        return (int)ceil((LOGIN_LOCK_MIN * 60 - (time() - $r['time'])) / 60);
-    }
-    return 0;
-}
-
-function login_fail(string $ip): void
-{
-    update_data('login_fail', function (&$f) use ($ip) {
-        $r = $f[$ip] ?? ['count' => 0, 'time' => 0];
-        if (time() - $r['time'] > LOGIN_LOCK_MIN * 60) $r['count'] = 0;
-        $r['count']++;
-        $r['time'] = time();
-        $f[$ip] = $r;
-    });
-}
-
-function login_clear(string $ip): void
-{
-    update_data('login_fail', function (&$f) use ($ip) { unset($f[$ip]); });
 }
 
 /** 画面上部に出す1回きりのメッセージ */

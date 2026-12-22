@@ -15,6 +15,10 @@ $admin_actions = '<a class="a-btn a-btn--primary" href="' . h(url('admin/news_ed
 require dirname(__DIR__) . '/inc/admin_header.php';
 ?>
 
+<?php if ($user['role'] === 'admin' && ADMIN_JAPAN_ONLY && !jp_ip_list()): ?>
+<p class="a-flash a-flash--err"><?= ico('info') ?>日本の IP アドレスの一覧がまだ無いため、管理画面が国外からも開ける状態です。<a href="<?= h(url('admin/logs.php')) ?>">ログイン記録</a>の画面で「一覧を更新する」を押してください。</p>
+<?php endif; ?>
+
 <div class="a-cards">
   <a class="a-card" href="<?= h(url('admin/news.php')) ?>">
     <span class="a-card__ico"><?= ico('news') ?></span>

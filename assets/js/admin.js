@@ -4,7 +4,8 @@
 
   // ---------- 変更があれば保存ボタンを赤くし、保存せずに離れるときは確認 ----------
   document.querySelectorAll('form.js-dirty').forEach((form) => {
-    const saveBtns = document.querySelectorAll('[data-save][form="' + form.id + '"]');
+    // form.id ではなく getAttribute：中に name="id" の入力欄があると form.id がその欄を指してしまうため
+    const saveBtns = document.querySelectorAll('[data-save][form="' + form.getAttribute('id') + '"]');
     let dirty = false;
     let leaving = false;
     const mark = () => {
@@ -157,4 +158,49 @@
       input.closest('.a-slide__replace').classList.add('is-set');
     });
   });
+
+  // ---------- パスワード：決まりを満たしているかを、入力に合わせて表示 ----------
+  const pwTests = {
+    len: (v) => v.length >= 8,
+    lower: (v) => /[a-z]/.test(v),
+    upper: (v) => /[A-Z]/.test(v),
+    digit: (v) => /[0-9]/.test(v),
+    sym: (v) => /[!-\/:-@\[-`{-~]/.test(v),
+    noid: (v, id) => v !== '' && (!id || !v.toLowerCase().includes(id.toLowerCase())),
+  };
+  document.querySelectorAll('.js-pw').forEach((inp) => {
+    const rules = inp.closest('form').querySelector('.js-pw-rules');
+    if (!rules) return;
+    const check = () => {
+      const idInput = inp.form.querySelector('input[name="id"]');
+      const id = idInput ? idInput.value : inp.dataset.id;
+      rules.querySelectorAll('[data-rule]').forEach((li) => li.classList.toggle('is-ok', pwTests[li.dataset.rule](inp.value, id)));
+    };
+    inp.addEventListener('input', check);
+    check();
+  });
+  // 入力した文字を表示する
+  document.querySelectorAll('.js-pw-show').forEach((cb) => cb.addEventListener('change', () => {
+    cb.closest('form').querySelectorAll('input[type=password], input.js-was-pw').forEach((i) => {
+      i.classList.add('js-was-pw');
+      i.type = cb.checked ? 'text' : 'password';
+    });
+  }));
+  // 「自分で決める」を選んだときだけ入力欄を出す
+  document.querySelectorAll('input[name="pw_mode"]').forEach((r) => r.addEventListener('change', () => {
+    const box = r.closest('form').querySelector('.js-pw-input');
+    const on = r.form.querySelector('.js-pw-input-mode').checked;
+    box.hidden = !on;
+    box.querySelector('input').required = on;
+    if (on) box.querySelector('input').focus();
+  }));
+  // 表示したパスワードのコピー
+  document.querySelectorAll('.js-copy').forEach((b) => b.addEventListener('click', async () => {
+    const t = b.parentElement.querySelector('.js-copy-src').textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'コピーしました'; } catch (e) { b.textContent = '選んでコピーしてください'; }
+  }));
+  // 時間のかかる送信：二度押しを防ぐ
+  document.querySelectorAll('form.js-busy').forEach((f) => f.addEventListener('submit', () => {
+    f.querySelectorAll('button').forEach((b) => { b.disabled = true; b.textContent = '更新しています…'; });
+  }));
 })();

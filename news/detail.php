@@ -8,8 +8,7 @@ $n  = find_news($id);
 $preview = false;
 if ($n && (($n['status'] ?? '') !== 'publish' || $n['date'] > today())) {
     if (isset($_GET['preview'])) {
-        start_session();
-        $preview = !empty($_SESSION['user']);
+        $preview = current_user() !== null;
     }
     if (!$preview) $n = null;
 }
