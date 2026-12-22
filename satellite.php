@@ -51,7 +51,7 @@ require __DIR__ . '/inc/header.php';
 
 <div class="page-head page-head--venue">
   <div class="wrap">
-    <img class="page-head__chara" src="<?= h(legacy('2024/02/icon_banner.png')) ?>" alt="" aria-hidden="true">
+    <img class="page-head__chara page-head__chara--l" src="<?= h(legacy('2024/02/icon_banner.png')) ?>" alt="" aria-hidden="true">
     <div>
       <h1 class="venue-title">
         <img src="<?= h(legacy('2024/02/img_text_banner.png')) ?>" alt="サテライト中洲" width="332" height="45">
@@ -59,7 +59,7 @@ require __DIR__ . '/inc/header.php';
       </h1>
       <p class="venue-sub">会員制 けいりん・オートレース 場外車券売場</p>
     </div>
-    <img class="page-head__chara" src="<?= h(legacy('2024/02/icon_banner2.png')) ?>" alt="" aria-hidden="true">
+    <img class="page-head__chara page-head__chara--r" src="<?= h(legacy('2024/02/icon_banner2.png')) ?>" alt="" aria-hidden="true">
   </div>
 </div>
 

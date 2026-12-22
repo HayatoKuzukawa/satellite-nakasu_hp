@@ -79,11 +79,13 @@
     function jump(i) {
       // スナップを一瞬止めて、見た目を変えずに位置だけ移す
       track.style.scrollSnapType = 'none';
+      slider.classList.add('is-jumping');   // 写しから本物へ移るときは、大きさの動きを見せない
       track.scrollTo({ left: leftOf(i), behavior: 'auto' });
       track.offsetWidth; // 反映させる
       track.style.scrollSnapType = '';
       pos = i;
       mark();
+      requestAnimationFrame(() => requestAnimationFrame(() => slider.classList.remove('is-jumping')));
     }
     function go(i) {
       pos = i;
@@ -93,6 +95,7 @@
     function mark() {
       const r = ((pos - C) % n + n) % n;
       dotBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === r)));
+      all.forEach((el, i) => el.classList.toggle('is-active', i === pos));   // 真ん中の画像を主役に
     }
     function nearest() {
       const center = track.scrollLeft + track.clientWidth / 2;
@@ -132,6 +135,7 @@
     let touched = false;
     ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((ev) => slider.addEventListener(ev, () => { touched = true; }, { passive: true }));
     jump(C);
+    slider.classList.add('is-ready');   // 左右を小さく、真ん中を主役にする見せ方を始める
     addEventListener('load', () => { if (!touched) jump(C); });
     addEventListener('pageshow', () => { if (!touched) jump(C); });
     play();
@@ -215,23 +219,51 @@
     addEventListener('scroll', () => top.classList.toggle('is-show', scrollY > 600), { passive: true });
   }
 
-  // ---------- スクロールで軽く現れる ----------
-  const reveals = document.querySelectorAll('.reveal');
-  if (reveals.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // ---------- スクロールで現れる ----------
+  // 部品ごとに現れ方を決めておく（HTMLを書き換えなくても全ページに効く）
+  const revealRules = [
+    ['.news-list > li, .news-cards > li > .news-card, .step, .route, .facility, .floor-specs > *, .sch-month', ''],
+    ['.schedule-grid > :nth-child(odd)', 'left'],
+    ['.schedule-grid > :nth-child(even)', 'right'],
+    ['.venue, .video-facade, .bubble-wrap, .insta-banner, .floor, .floor-map > img', 'zoom'],
+    ['.info-bar__inner, .sns-more, .rules, .guide, .access__map, .access__info, .lead, .floor-lead, .post-body > *', ''],
+  ];
+  const motionOK = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionOK) {
+    revealRules.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach((el) => {
+      el.classList.add('reveal');
+      if (kind && !el.dataset.reveal) el.dataset.reveal = kind;
+    }));
+    const targets = document.querySelectorAll('.reveal, .sec-title');
     document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        // 横に並ぶものは少しずつずらして出す
-        const sib = [...en.target.parentElement.parentElement.children].indexOf(en.target.parentElement);
-        en.target.style.transitionDelay = (sib > 0 && sib < 6 ? sib % 3 * 80 : 0) + 'ms';
-        en.target.classList.add('is-in');
-        io.unobserve(en.target);
+        const el = en.target;
+        // 同じ並びの中で何番目か → 少しずつずらして出す（4つごとに戻す）
+        const item = el.parentElement && el.parentElement.tagName === 'LI' ? el.parentElement : el;
+        const sibs = item.parentElement ? [...item.parentElement.children] : [item];
+        const k = sibs.indexOf(item);
+        el.style.transitionDelay = (k > 0 ? (k % 4) * 90 : 0) + 'ms';
+        el.classList.add('is-in');
+        io.unobserve(el);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach((el) => io.observe(el));
-    // 念のため：3秒たっても出ていないものは出す（中身が見えないままにしない）
-    setTimeout(() => reveals.forEach((el) => el.classList.add('is-in')), 3000);
+    }, { rootMargin: '0px 0px -10% 0px' });
+    targets.forEach((el) => io.observe(el));
+    // 念のため：4秒たっても出ていないもので、画面に入っているものは出す（中身が見えないままにしない）
+    setTimeout(() => targets.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 4000);
+  }
+
+  // ---------- スクロールの進み具合（ヘッダー下の帯） ----------
+  const bar = document.querySelector('.scroll-bar');
+  if (bar) {
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+    };
+    addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    addEventListener('resize', upd);
+    upd();
   }
 
   // ---------- スマホの固定ボタン：下にスクロール中は隠す ----------

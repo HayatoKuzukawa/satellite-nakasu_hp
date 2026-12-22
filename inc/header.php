@@ -67,6 +67,7 @@ $nav = [
       <?php endforeach; ?>
     </ul>
   </nav>
+  <span class="scroll-bar" aria-hidden="true"></span>
 </header>
 
 <main id="main">
